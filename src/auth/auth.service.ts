@@ -5,7 +5,7 @@ import * as bcrypt from 'bcrypt';
 import { User } from '../entities/user.entity';
 import { Role } from '../entities/role.entity';
 import { SignUpDto } from './dto/sign-up.dto';
-import { SignUpResponse, SignInResponse, LogoutResponse } from './types/auth.types';
+import { SignInResponse, LogoutResponse } from './types/auth.types';
 
 @Injectable()
 export class AuthService {
@@ -22,7 +22,7 @@ export class AuthService {
     return null;
   }
 
-  async signUp(signUpDto: SignUpDto): Promise<SignUpResponse> {
+  async signUp(signUpDto: SignUpDto): Promise<void> {
     const existingUser = await this.em.findOne(User, { email: signUpDto.email });
     if (existingUser) {
       throw new ConflictException('User with this email already exists');
@@ -43,16 +43,6 @@ export class AuthService {
 
     user.roles.add(customerRole);
     await this.em.persist(user).flush();
-
-    const payload = { sub: user.id, email: user.email };
-    return {
-      access_token: this.jwtService.sign(payload),
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-      },
-    };
   }
 
   signIn(user: User): SignInResponse {

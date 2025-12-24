@@ -8,11 +8,6 @@ export interface AuthUserWithRoles extends AuthUser {
   roles: string[];
 }
 
-export interface SignUpResponse {
-  access_token: string;
-  user: AuthUser;
-}
-
 export interface SignInResponse {
   access_token: string;
   user: AuthUserWithRoles;
